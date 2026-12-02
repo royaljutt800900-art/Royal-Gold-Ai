@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Royal Gold AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div>
+      <h1>ROYAL GOLD AI</h1>
+      <p>Gold Trading Assistant Dashboard</p>
+    </div>
+    <span class="status">● DEMO MODE</span>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <div>
+        <p class="muted">ACCOUNT BALANCE</p>
+        <h2 id="balance">$5,605.42</h2>
+        <p class="muted">Demo account · USD</p>
+      </div>
+      <div class="gold-icon">Au</div>
+    </section>
+
+    <section class="cards">
+      <div class="card">
+        <p>Today's Profit</p>
+        <h3 id="profit">$0.00</h3>
+      </div>
+      <div class="card">
+        <p>Open Trades</p>
+        <h3 id="openTrades">0</h3>
+      </div>
+      <div class="card">
+        <p>Win Rate</p>
+        <h3 id="winRate">0%</h3>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Gold Market</h2>
+      <div class="market-row">
+        <span>Symbol</span>
+        <strong>XAUUSD</strong>
+      </div>
+      <div class="market-row">
+        <span>Timeframe</span>
+        <strong>M1</strong>
+      </div>
+      <div class="market-row">
+        <span>Market Price</span>
+        <strong id="goldPrice">Waiting for live data</strong>
+      </div>
+      <p class="notice">Live MT5 price connection is not active yet. This dashboard does not place trades.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Trading Mode</h2>
+      <div class="mode-buttons">
+        <button class="mode active" data-mode="signals">Signals</button>
+        <button class="mode" data-mode="semi">Semi Auto</button>
+        <button class="mode" data-mode="full">Full Auto</button>
+      </div>
+      <p id="modeInfo">Signals mode selected. No trades will be placed.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Risk Management</h2>
+
+      <label for="risk">Risk per trade (%)</label>
+      <input id="risk" type="number" min="0.01" max="1" step="0.01" value="0.10">
+
+      <label for="stopLoss">Stop Loss (points)</label>
+      <input id="stopLoss" type="number" min="1" value="300">
+
+      <label for="takeProfit">Take Profit (points)</label>
+      <input id="takeProfit" type="number" min="1" value="600">
+
+      <button id="calculateBtn" class="primary">Calculate Risk</button>
+      <div id="riskResult" class="result">Enter values and calculate.</div>
+    </section>
+
+    <section class="panel">
+      <h2>AI Market Analysis</h2>
+      <div class="market-row">
+        <span>Trend</span>
+        <strong id="trend">Not connected</strong>
+      </div>
+      <div class="market-row">
+        <span>Liquidity Sweep</span>
+        <strong id="liquidity">Waiting</strong>
+      </div>
+      <div class="market-row">
+        <span>MSS</span>
+        <strong id="mss">Waiting</strong>
+      </div>
+      <div class="market-row">
+        <span>FVG / Order Block</span>
+        <strong id="fvg">Waiting</strong>
+      </div>
+      <p class="notice">Analysis will work after the market-data and backend connection is added.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Bot Control</h2>
+      <button id="botBtn" class="primary">Enable Demo Bot</button>
+      <p id="botStatus">Bot is OFF. No trading activity.</p>
+      <p class="notice">This button is only a dashboard control in this first version. It does not connect to MT5.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Trade History</h2>
+      <div id="tradeHistory" class="history">
+        No trades yet.
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    ROYAL GOLD AI · Demo Dashboard
+    <p>Trading involves risk. No profit is guaranteed.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
